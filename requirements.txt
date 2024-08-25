@@ -39,6 +39,7 @@ requests==2.32.3
 requests_mock
 respx
 SQLAlchemy==2.0.31
+syrupy
 typing-extensions>=4.12.2,<5.0
 ulid-transform==0.13.1
 urllib3>=1.26.5,<2
