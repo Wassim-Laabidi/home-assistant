@@ -89,7 +89,6 @@ brunt
 bsblan
 caldav
 canary
-ccm15
 colorthief
 coinbase
 construct 
