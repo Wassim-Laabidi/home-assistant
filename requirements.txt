@@ -36,6 +36,7 @@ pytest_socket
 python-slugify==8.0.4
 PyYAML==6.0.2
 requests==2.32.3
+requests_mock
 SQLAlchemy==2.0.31
 typing-extensions>=4.12.2,<5.0
 ulid-transform==0.13.1
