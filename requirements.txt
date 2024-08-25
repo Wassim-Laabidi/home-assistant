@@ -92,7 +92,6 @@ canary
 colorthief
 coinbase
 construct 
-cpuinfo
 crownstone_cloud
 datadog 
 deebot_client 
