@@ -105,7 +105,6 @@ doorbirdpy
 dremel3dpy
 dropmqttapi
 dsmr_parser
-duotecno 
 dwdwfsapi
 dynalite_devices_lib 
 easyenergy 
