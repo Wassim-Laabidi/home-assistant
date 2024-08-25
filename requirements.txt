@@ -288,6 +288,7 @@ prometheus_client
 prosegur 
 prusalink 
 ps4
+py-ccm15
 pysmlight
 pysabnzbd 
 pyschlage 
