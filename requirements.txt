@@ -52,6 +52,7 @@ PyYAML==6.0.2
 requests==2.32.3
 requests_mock
 respx
+securetar
 SQLAlchemy==2.0.31
 syrupy
 typing-extensions>=4.12.2,<5.0
