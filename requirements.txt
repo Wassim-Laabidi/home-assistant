@@ -41,6 +41,7 @@ pytest_socket
 pytest-timeout
 pytest_unordered
 python-slugify==8.0.4
+pyotp
 PyYAML==6.0.2
 requests==2.32.3
 requests_mock
