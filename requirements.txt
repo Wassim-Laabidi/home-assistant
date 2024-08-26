@@ -41,6 +41,7 @@ pip>=21.3.1
 psutil-home-assistant==0.0.1
 pylint
 pymicro-vad
+pyserial
 pytest-asyncio
 pytest_socket
 pytest-timeout
