@@ -59,6 +59,14 @@ from .common import (
     mock_platform,
 )
 
+import pytest
+from pytest_freezegun import freeze_time 
+
+@pytest.fixture
+def freezer():
+    """Fixture to freeze time."""
+    with freeze_time("2024-08-26 12:00:00") as frozen_time:
+        yield frozen_time
 
 @pytest.fixture(autouse=True)
 def mock_handlers() -> Generator[None]:
