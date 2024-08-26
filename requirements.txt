@@ -37,6 +37,7 @@ pip>=21.3.1
 psutil-home-assistant==0.0.1
 pylint
 pytest_socket
+pytest-timeout
 pytest_unordered
 python-slugify==8.0.4
 PyYAML==6.0.2
