@@ -28,6 +28,7 @@ httpx==0.27.0
 home-assistant-bluetooth==1.12.2
 ifaddr==0.2.0
 Jinja2==3.1.4
+libturbojpeg
 lru-dict==1.3.0
 numpy
 mutagen
@@ -40,6 +41,7 @@ packaging>=23.1
 pip>=21.3.1
 psutil-home-assistant==0.0.1
 pylint
+pymicro-vad
 pytest-asyncio
 pytest_socket
 pytest-timeout
