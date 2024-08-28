@@ -19,9 +19,6 @@
     "-e",
     "GIT_EDITOR=code --wait"
   ],
-  "mounts": [
-    "source=../frontend/,target=/workspaces/frontend,type=bind,consistency=cached"
-  ],
   "customizations": {
     "vscode": {
       "extensions": [
