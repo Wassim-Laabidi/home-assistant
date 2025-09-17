@@ -1,0 +1,110 @@
+stages:
+  - build
+  - test
+  - scan_code
+  - scan_file
+  - build_push_image
+  - scan_image
+
+# build_package:
+#   stage: build
+#   image: python:3.12
+#   script:
+#     - python -m venv venv
+#     - source venv/bin/activate
+#     - pip install -q --upgrade pip
+#     - pip install -q -r requirements.txt
+#     - pip install -q numpy
+#     - pip install mutagen
+#     - pip install --upgrade homeassistant
+#   artifacts:
+#     paths:
+#       - venv/
+#       - .pip-cache/
+#     expire_in: 1 week
+
+# run_tests:
+#   stage: test
+#   image: python:3.12
+#   dependencies:
+#     - build_package
+#   script:
+#     - source venv/bin/activate
+#     - pytest -q --maxfail=1  --fixtures --ignore=tests/components/ --ignore=tests/helpers/ --ignore=tests/hassfest/ --ignore=tests/non_packaged_scripts/  --ignore=tests/auth/ --ignore=tests/test_config.py --ignore=tests/test_config_entries.py --junitxml=reports/test-results.xml
+#   artifacts:
+#     when: always
+#     paths:
+#       - reports/test-results.xml
+#     expire_in: 1 week
+
+sonarqube-check:
+  stage: scan_code
+  timeout: 2h
+  tags:
+    - shadow
+  image:
+    name: sonarsource/sonar-scanner-cli:latest
+    entrypoint: [""]
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    SONAR_HOST_URL: "$SONAR_HOST_URL"
+    SONAR_TOKEN: "$SONAR_TOKEN"
+  script:
+    - sonar-scanner -Dsonar.projectKey=Home-Assistant -Dsonar.sources=. -Dsonar.host.url=${SONAR_HOST_URL} -Dsonar.login=${SONAR_TOKEN} 
+  allow_failure: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == 'main' 
+
+# scan_file_system:
+#   stage: scan_file
+#   image:
+#     name: aquasec/trivy:latest 
+#     entrypoint: [""]
+#   script:
+#     - trivy fs . > trivy-repo-scan.json
+#   artifacts:
+#     reports:
+#       container_scanning: trivy-repo-scan.json
+#     paths:
+#      - trivy-repo-scan.json
+
+# build_push_image:
+#   stage: build_push_image
+#   image: docker:27.0.3
+#   services:
+#     - docker:27.0.3-dind
+#   before_script:
+#     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+#     - git config --global user.email "wsmlaabidi@gmail.com" 
+#     - git config --global user.name "wsmlaabidi"
+#     - git remote set-url origin https://oauth2:$CI_PUSH_TOKEN@gitlab.com/wsmlaabidi/home-assistant.git 
+#   script:
+#     - git fetch --tags
+#     - VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "1.0.0")
+#     - VERSION=$(echo $VERSION | awk -F. '{print $1"."$2"."$3+1}')
+#     - echo "Building version $VERSION"
+#     - echo $VERSION > version.txt
+#     - docker build -t registry.gitlab.com/wsmlaabidi/home-assistant:$VERSION .
+#     - docker push registry.gitlab.com/wsmlaabidi/home-assistant:$VERSION
+#     - git tag $VERSION
+#     - git push origin $VERSION --force -o ci.skip
+#   artifacts:
+#     paths:
+#       - version.txt
+#     expire_in: 1 week
+
+# scan_image:
+#   stage: scan_image
+#   image:
+#     name: aquasec/trivy:latest 
+#     entrypoint: [""]
+#   dependencies:
+#     - build_push_image
+#   script:
+#     - VERSION=$(cat version.txt)
+#     - trivy image registry.gitlab.com/wsmlaabidi/home-assistant:$VERSION > trivy-image-scan.json
+#   artifacts:
+#     reports:
+#       container_scanning: trivy-image-scan.json
+#     paths:
+#       - trivy-image-scan.json
